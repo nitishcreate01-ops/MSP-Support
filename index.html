@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MSP Supports - Dedicated IT Staffing</title>
+    <title>MSP Supports | Build A Virtual Team</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
@@ -14,10 +14,10 @@
     <style>
         :root {
             --brand-red: #E31E24;
+            --brand-black: #000000;
             --brand-dark: #1A1A1A;
-            --brand-darker: #121212;
-            --brand-grey: #F4F4F4;
-            --brand-white: #FFFFFF;
+            --brand-grey: #6c757d;
+            --brand-light: #f8f9fa;
         }
 
         body {
@@ -31,185 +31,161 @@
             font-weight: 700;
         }
 
+        /* Utility Classes */
         .text-red { color: var(--brand-red) !important; }
         .bg-red { background-color: var(--brand-red) !important; }
-        .bg-dark-custom { background-color: var(--brand-dark); }
-        .bg-darker-custom { background-color: var(--brand-darker); }
-
-        /* Buttons */
-        .btn-brand {
+        .bg-black { background-color: var(--brand-black) !important; }
+        .btn-red {
             background-color: var(--brand-red);
             color: white;
             padding: 12px 30px;
-            border-radius: 5px;
             font-weight: 600;
+            border-radius: 4px;
+            border: 2px solid var(--brand-red);
             transition: all 0.3s ease;
-            border: none;
         }
-        .btn-brand:hover {
-            background-color: #b0171c;
-            color: white;
-            transform: translateY(-2px);
+        .btn-red:hover {
+            background-color: transparent;
+            color: var(--brand-red);
         }
-
+        .section-padding { padding: 80px 0; }
+        
         /* Top Bar */
         .top-bar {
-            background-color: var(--brand-darker);
+            background-color: var(--brand-black);
             color: white;
-            font-size: 0.85rem;
-            padding: 8px 0;
+            font-size: 14px;
+            padding: 10px 0;
         }
+        .top-bar i { margin-right: 8px; color: var(--brand-red); }
+        .top-bar a { color: white; text-decoration: none; margin-right: 20px; }
 
-        /* Navbar */
+        /* Navigation */
         .navbar {
-            background-color: white;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             padding: 15px 0;
         }
+        .navbar-brand { font-weight: 800; font-size: 24px; color: var(--brand-black); }
         .nav-link {
             color: var(--brand-dark);
             font-weight: 600;
-            margin-right: 20px;
+            font-size: 15px;
+            margin-left: 15px;
+            text-transform: uppercase;
         }
-        .nav-link:hover, .nav-link.active {
-            color: var(--brand-red);
-        }
+        .nav-link:hover, .nav-link.active { color: var(--brand-red); }
 
         /* Hero Section */
-        .hero-section {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
             background-size: cover;
             background-position: center;
             color: white;
-            padding: 120px 0 180px 0; /* Extra padding bottom for overlap */
+            padding: 140px 0 100px 0;
+            text-align: center;
         }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.25rem; margin-bottom: 40px; color: #ddd; }
 
-        /* Floating Cards */
-        .floating-cards-container {
-            margin-top: -100px;
-            position: relative;
-            z-index: 10;
-        }
+        /* Feature Cards (Overlap) */
+        .feature-cards-wrapper { margin-top: -50px; position: relative; z-index: 2; }
         .feature-card {
             background: white;
-            padding: 30px;
-            border-radius: 8px;
+            padding: 40px 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-bottom: 4px solid transparent;
+            transition: 0.3s;
             height: 100%;
-            transition: transform 0.3s;
-            border-bottom: 3px solid transparent;
         }
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-bottom: 3px solid var(--brand-red);
-        }
-        .feature-icon {
-            font-size: 2.5rem;
-            color: var(--brand-red);
+        .feature-card:hover { border-bottom: 4px solid var(--brand-red); transform: translateY(-5px); }
+        .feature-card h4 { margin: 20px 0; font-size: 1.25rem; }
+        .read-more { color: var(--brand-red); text-decoration: none; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* About Section */
+        .stats-box {
+            background: var(--brand-light);
+            border-left: 5px solid var(--brand-red);
+            padding: 20px;
             margin-bottom: 20px;
         }
+        .stats-number { font-size: 2.5rem; font-weight: 800; color: var(--brand-red); line-height: 1; }
 
         /* Services */
-        .service-card {
+        .service-box {
             background: white;
             border: 1px solid #eee;
-            padding: 30px;
-            transition: all 0.3s;
+            padding: 40px 25px;
+            transition: 0.3s;
             height: 100%;
-        }
-        .service-card:hover {
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-            border-color: var(--brand-red);
-        }
-
-        /* Stats */
-        .stat-number {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--brand-red);
-            line-height: 1;
-        }
-
-        /* Testimonials */
-        .testimonial-section {
-            background-color: var(--brand-dark);
-            color: white;
             position: relative;
+            overflow: hidden;
         }
-        .testimonial-card {
-            background: rgba(255,255,255,0.05);
-            padding: 40px;
-            border-radius: 10px;
-            border-left: 5px solid var(--brand-red);
+        .service-box:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.08); border-color: white; }
+        .service-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 3px;
+            background: var(--brand-red);
+            transition: 0.4s;
         }
+        .service-box:hover::before { width: 100%; }
+        .service-icon { font-size: 40px; margin-bottom: 20px; color: var(--brand-dark); }
+        
+        /* Testimonials */
+        .testimonials { background-color: var(--brand-black); color: white; }
+        .testimonial-item { padding: 30px; border: 1px solid rgba(255,255,255,0.1); margin: 10px; }
+        .testimonial-icon { color: var(--brand-red); font-size: 2rem; margin-bottom: 15px; }
 
         /* Why Choose Us */
-        .why-us-item i {
-            color: var(--brand-red);
-            margin-right: 10px;
+        .why-us-card {
+            padding: 20px;
+            border-radius: 8px;
+            transition: 0.3s;
         }
+        .why-us-card:hover { background: var(--brand-light); }
+        .why-us-card h5 { display: flex; align-items: center; }
+        .why-us-card h5 i { color: var(--brand-red); margin-right: 10px; }
 
-        /* CTA Section */
-        .cta-section {
-            background-color: var(--brand-red);
-            color: white;
-        }
-        .cta-form {
+        /* CTA / Contact Form */
+        .cta-section { background-color: var(--brand-red); color: white; }
+        .form-box {
             background: white;
             padding: 40px;
-            border-radius: 10px;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
             color: var(--brand-dark);
         }
+        .form-control, .form-select {
+            border-radius: 0;
+            padding: 12px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        .form-control:focus { border-color: var(--brand-red); box-shadow: none; }
 
         /* Footer */
-        footer {
-            background-color: var(--brand-darker);
-            color: #aaa;
-            padding: 60px 0 20px 0;
-        }
-        footer h5 {
-            color: white;
-            margin-bottom: 25px;
-        }
-        footer ul li {
-            margin-bottom: 10px;
-        }
-        footer a {
-            color: #aaa;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-        footer a:hover {
-            color: var(--brand-red);
-        }
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            margin-right: 10px;
-            color: white;
-        }
-        .social-icon:hover {
-            background: var(--brand-red);
-            color: white;
-        }
+        footer { background-color: #111; color: #aaa; padding: 70px 0 20px 0; }
+        footer h4 { color: white; margin-bottom: 25px; font-size: 1.2rem; }
+        footer ul { padding: 0; list-style: none; }
+        footer ul li { margin-bottom: 12px; }
+        footer ul li a { color: #aaa; text-decoration: none; transition: 0.3s; }
+        footer ul li a:hover { color: var(--brand-red); padding-left: 5px; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 50px; padding-top: 20px; }
+        
     </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <div class="container d-flex justify-content-between align-items-center">
+    <div class="top-bar d-none d-md-block">
+        <div class="container d-flex justify-content-between">
             <div>
-                <i class="fas fa-envelope me-2 text-red"></i> info@mspsupports.com
-                <span class="mx-3">|</span>
-                <i class="fas fa-phone-alt me-2 text-red"></i> (202)-471-1999
+                <a href="mailto:info@mspsupports.com"><i class="fas fa-envelope"></i> info@mspsupports.com</a>
+                <a href="tel:2024711999"><i class="fas fa-phone-alt"></i> (202)-471-1999</a>
+                <span class="text-white"><i class="fas fa-fax"></i> Fax: (202)-602-1983</span>
             </div>
-            <div class="d-none d-md-block">
-                <i class="fas fa-clock me-2 text-red"></i> Mon - Fri: 9:00 AM - 6:00 PM
+            <div>
+                <i class="fas fa-map-marker-alt"></i> Office #13 Next57 Co-working Plot # C,130 Sector-82 JLPL, Mohali, Punjab, India
             </div>
         </div>
     </div>
@@ -217,7 +193,7 @@
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <h3 class="m-0"><span class="text-red">MSP</span> SUPPORTS</h3>
+                MSP <span class="text-red">SUPPORTS</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -226,155 +202,172 @@
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#why-choose">Why Choose Us?</a></li>
-                    <li class="nav-item ms-lg-3">
-                        <a href="#contact" class="btn btn-brand">Contact Us</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Dedicated IT System Administrator</a></li>
+                            <li><a class="dropdown-item" href="#">Appointment Setter</a></li>
+                            <li><a class="dropdown-item" href="#">List Cleaning Services</a></li>
+                            <li><a class="dropdown-item" href="#">HR Consulting</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#why-us">Why Choose Us?</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Our Team</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#careers">Careers</a></li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-red" href="#contact">Contact Us</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <section class="hero-section d-flex align-items-center">
+    <section class="hero">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    <h1 class="display-3 fw-bold mb-4">Build A Virtual Team And Manage All Your MSP Business.</h1>
-                    <p class="lead mb-5 opacity-75">Hire Dedicated MSP Staff Virtually And Save Overhead Expenses! No more going through intense hiring sessions, go virtual!</p>
-                    <a href="#contact" class="btn btn-brand btn-lg">Let Us Know Your Requirements!</a>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h1>Build A Virtual Team And Manage All Your MSP Business.</h1>
+                    <p>Hire Dedicated MSP Staff Virtually And Save Overhead Expenses!</p>
+                    <a href="#contact" class="btn btn-red btn-lg">Let Us Know Your Requirements!</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="container floating-cards-container">
+    <div class="container feature-cards-wrapper">
         <div class="row g-4">
             <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="fas fa-globe feature-icon"></i>
+                <div class="feature-card text-center">
+                    <i class="fas fa-laptop-house fa-3x text-red mb-3"></i>
                     <h4>Virtual Employees</h4>
-                    <p class="text-muted">Hire our team virtually and optimize your IT operations. Discuss your IT needs and we'll set you with the best.</p>
-                    <a href="#" class="text-red fw-bold text-decoration-none">Read more <i class="fas fa-arrow-right small"></i></a>
+                    <p class="text-muted small">No more going through intense hiring sessions, go virtual! Hire our team virtually and optimize your IT operations. Discuss your IT needs and we'll set you with the best.</p>
+                    <a href="#" class="read-more">Read more</a>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="fas fa-user-shield feature-icon"></i>
+                <div class="feature-card text-center">
+                    <i class="fas fa-user-tie fa-3x text-red mb-3"></i>
                     <h4>Experienced MSP Staff</h4>
-                    <p class="text-muted">We have a team of trained and certified staff well-versed with the latest techniques, adding value to your business.</p>
-                    <a href="#" class="text-red fw-bold text-decoration-none">Read more <i class="fas fa-arrow-right small"></i></a>
+                    <p class="text-muted small">We have a team of trained and certified staff that can cater to all your IT needs. Our staff is well-versed with the latest techniques, thus adding value to your business.</p>
+                    <a href="#" class="read-more">Read more</a>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="fas fa-wallet feature-icon"></i>
+                <div class="feature-card text-center">
+                    <i class="fas fa-coins fa-3x text-red mb-3"></i>
                     <h4>Cost-Efficient</h4>
-                    <p class="text-muted">Hiring virtual makes it easy on your pocket. Save up to 60% on overhead expenses by hiring our virtual staff.</p>
-                    <a href="#" class="text-red fw-bold text-decoration-none">Read more <i class="fas fa-arrow-right small"></i></a>
+                    <p class="text-muted small">Hiring virtual makes it easy on your pocket. By hiring our virtual MSP staff you can save up to 60% on overhead expenses.</p>
+                    <a href="#" class="read-more">Read more</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <section id="about" class="py-5 mt-5">
-        <div class="container py-5">
+    <section id="about" class="section-padding">
+        <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <h5 class="text-red text-uppercase spacing-2">About Our Company</h5>
-                    <h2 class="mb-4 display-6">Creating A Secure Virtual Environment For Your MSP Business</h2>
-                    <p class="text-muted mb-4">We are team MSP Support Services! Based in Northern India, we are one of the leading offshore IT staffing companies providing dedicated MSP staff virtually to clients across the globe.</p>
-                    <p class="text-muted">Our clients are our top priority. We focus on 'You' and 'Your' business aspirations and goals. With our dedicated services, we aim to improve the way your MSP works.</p>
-                    <a href="#" class="btn btn-outline-dark mt-3">Learn More</a>
+                    <h6 class="text-red text-uppercase mb-2">About Our Company</h6>
+                    <h2 class="mb-4">Creating A Secure Virtual Environment For Your MSP Business</h2>
+                    <p class="text-muted mb-3">We are team MSP Support Services! Based in Northern India, we are one of the leading offshore IT staffing companies providing dedicated MSP staff virtually to clients across the globe. Our staff is abreast with the latest techniques and technology innovations to render a secure and high-performing MSP business.</p>
+                    <p class="text-muted mb-4">Our clients are our top priority. We focus on 'You' and ''Your' business aspirations and goals. With our dedicated services, we aim to improve the way your MSP works, so you can improve the lives of those who count on you.</p>
+                    <a href="#" class="btn btn-outline-dark">Learn more</a>
                 </div>
                 <div class="col-lg-5 offset-lg-1">
-                    <div class="row g-4 text-center">
-                        <div class="col-6">
-                            <div class="p-4 border rounded bg-light">
-                                <div class="stat-number">25+</div>
-                                <div class="fw-bold mt-2">Years Of Experience</div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="p-4 border rounded bg-light">
-                                <div class="stat-number">350+</div>
-                                <div class="fw-bold mt-2">Completed Projects</div>
-                            </div>
-                        </div>
+                    <div class="stats-box">
+                        <span class="stats-number">25</span>
+                        <h5>Year Of Experience</h5>
+                    </div>
+                    <div class="stats-box">
+                        <span class="stats-number">350</span>
+                        <h5>Completed Projects</h5>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="py-5 bg-light">
-        <div class="container py-5">
+    <section id="services" class="section-padding bg-light">
+        <div class="container">
             <div class="text-center mb-5">
-                <h5 class="text-red text-uppercase">Our Services</h5>
-                <h2 class="display-5">What We Offer</h2>
+                <h6 class="text-red text-uppercase">Our Services</h6>
+                <h2>What we offer</h2>
             </div>
-
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3">
-                    <div class="service-card text-center">
-                        <i class="fas fa-users fa-3x mb-3 text-dark"></i>
-                        <h5 class="mb-3">HR Consulting</h5>
-                        <p class="text-muted small">Our HR consulting services will help you set up the best resources that will cater to your unique business needs.</p>
+                    <div class="service-box text-center">
+                        <i class="fas fa-users-cog service-icon"></i>
+                        <h5>HR Consulting</h5>
+                        <p class="text-muted small mb-4">Searching for dedicated resources to work for you? Our HR consulting services will help you set up the best resources that will cater to your unique business needs.</p>
+                        <a href="#" class="read-more">Read more</a>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
-                    <div class="service-card text-center">
-                        <i class="fas fa-server fa-3x mb-3 text-dark"></i>
-                        <h5 class="mb-3">IT System Admin</h5>
-                        <p class="text-muted small">We have a pool of bonafide and dedicated IT system administrators and engineers who hold years of experience.</p>
+                    <div class="service-box text-center">
+                        <i class="fas fa-server service-icon"></i>
+                        <h5>Dedicated IT System Administrator</h5>
+                        <p class="text-muted small mb-4">We have a pool of bonafide and dedicated IT system administrators and engineers who hold years of experience in rendering quality MSP services.</p>
+                        <a href="#" class="read-more">Read more</a>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
-                    <div class="service-card text-center">
-                        <i class="fas fa-headset fa-3x mb-3 text-dark"></i>
-                        <h5 class="mb-3">Appointment Setter</h5>
-                        <p class="text-muted small">Our appointment setter services focus on reaching out to prospective clients and helping MSPs generate more sales.</p>
+                    <div class="service-box text-center">
+                        <i class="fas fa-headset service-icon"></i>
+                        <h5>Appointment Setter</h5>
+                        <p class="text-muted small mb-4">Our appointment setter services focus on reaching out to prospective clients and helping MSPs generate more sales conversations to grow their client base.</p>
+                        <a href="#" class="read-more">Read more</a>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3">
-                    <div class="service-card text-center">
-                        <i class="fas fa-filter fa-3x mb-3 text-dark"></i>
-                        <h5 class="mb-3">List Cleaning</h5>
-                        <p class="text-muted small">Our smart list cleaning services will help you generate refined business data to boost great revenue.</p>
+                    <div class="service-box text-center">
+                        <i class="fas fa-list-check service-icon"></i>
+                        <h5>List Cleaning Services</h5>
+                        <p class="text-muted small mb-4">Worried about spammy business lists? Our smart list cleaning services will help you generate refined business data, so as to boost great revenue for your business.</p>
+                        <a href="#" class="read-more">Read more</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="testimonial-section py-5">
-        <div class="container py-5">
+    <section class="section-padding testimonials">
+        <div class="container">
             <div class="text-center mb-5">
-                <h5 class="text-red text-uppercase">Testimonials</h5>
-                <h2 class="text-white">What Our Clients Say</h2>
+                <h6 class="text-red text-uppercase">Clients feedback</h6>
+                <h2 class="text-white">Our Clients Review</h2>
             </div>
-
+            
             <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">
                     <div class="carousel-item active">
                         <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="testimonial-card">
-                                    <p class="lead fst-italic mb-4">"I have used these guys for over a year and am so grateful they know infusionsoft and the TMTK telemarketing scripts, so the onboarding and orientation are really short. Karan is easy to work with and responsive."</p>
-                                    <h5 class="mb-0">Client Feedback</h5>
-                                    <small class="text-red">MSP Business Owner</small>
-                                </div>
+                            <div class="col-lg-8 text-center">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="lead fst-italic mb-4">"I have used these guys for over a year and am so grateful they know infusionsoft and the TMTK telemarketing scripts, so the onboarding and orientation are really short. Karan (Kevin) is easy to work with, and responsive if there are any snags. For best results, add them to your IM so you can have FAST communication and they are really a part of your team."</p>
                             </div>
                         </div>
                     </div>
                     <div class="carousel-item">
                         <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="testimonial-card">
-                                    <p class="lead fst-italic mb-4">"We use MSP Supports for an extra Tier II technician. Our clients have nothing but positive feedback. The tickets are resolved quickly and the reopen rate is virtually non-existent."</p>
-                                    <h5 class="mb-0">IT Director</h5>
-                                    <small class="text-red">Managed Services Provider</small>
-                                </div>
+                            <div class="col-lg-8 text-center">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="lead fst-italic mb-4">"We use MSP Supports for an extra Tier II technician. Our clients have nothing but positive feedback. The tickets are resolved quickly and the reopen rate is virtually non-existent. We would highly recommend MSP Support Services to anyone looking for offshore staffing."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 text-center">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="lead fst-italic mb-4">"They have been instrumental in our marketing efforts. They guided us all the way through the direct mail/calling process and were already familiar with Robin's campaign and Infusionsoft which saved us a lot of time and headache. Not only that but we are getting awesome qualified appointments."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8 text-center">
+                                <i class="fas fa-quote-left testimonial-icon"></i>
+                                <p class="lead fst-italic mb-4">"Working with MSP Support Services has been great! They have an extremely friendly staff and are always super responsive when we are in need of something from them. Working with them has made what we do on a daily basis 1000 times easier."</p>
                             </div>
                         </div>
                     </div>
@@ -389,80 +382,152 @@
         </div>
     </section>
 
-    <section id="why-choose" class="py-5">
-        <div class="container py-5">
-            <div class="row mb-5">
-                <div class="col-lg-6">
-                    <h5 class="text-red text-uppercase">Why Choose Us?</h5>
-                    <h2 class="display-6">What Sets Us Apart From Others?</h2>
-                    <p class="text-muted">One-stop solution for all your MSP business needs.</p>
-                </div>
+    <section id="why-us" class="section-padding">
+        <div class="container">
+            <div class="mb-5">
+                <h6 class="text-red text-uppercase">What Sets Us Apart From Others?</h6>
+                <h2>One-stop solution for all your MSP business.</h2>
+                <p class="text-muted">Have a glimpse of some reasons why you should entrust our services.</p>
             </div>
-            
+
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4 why-us-item">
-                    <h4><i class="fas fa-check-circle"></i> Certified Experts</h4>
-                    <p class="text-muted ms-4 ps-2">We have a powerhouse of certified technicians ready to cater to your needs.</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Certified Experts</h5>
+                        <p class="text-muted small mt-2">Oh yes, we love to flaunt that we have a powerhouse of certified technicians. From virtual teams to domestic staffing, we can cater to you with all the best resources.</p>
+                    </div>
                 </div>
-                <div class="col-md-6 col-lg-4 why-us-item">
-                    <h4><i class="fas fa-check-circle"></i> Focus on Core Activities</h4>
-                    <p class="text-muted ms-4 ps-2">You focus on core activities while we take care of your MSP operations.</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Focus on Core Activities</h5>
+                        <p class="text-muted small mt-2">You can focus on your core activities while we will take care of the rest. Our dedicated team is here to handle your MSP operations, so you don't have to worry.</p>
+                    </div>
                 </div>
-                <div class="col-md-6 col-lg-4 why-us-item">
-                    <h4><i class="fas fa-check-circle"></i> Boost Efficiency</h4>
-                    <p class="text-muted ms-4 ps-2">We get stuff done faster by managing MSP business with the right knowledge.</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Boost Operational Efficiency</h5>
+                        <p class="text-muted small mt-2">We get stuff done faster by managing MSP business. Our dedicated MSP staff are backed with the right knowledge and resources, so all you get is quality operations.</p>
+                    </div>
                 </div>
-                <div class="col-md-6 col-lg-4 why-us-item">
-                    <h4><i class="fas fa-check-circle"></i> Risk Management</h4>
-                    <p class="text-muted ms-4 ps-2">We outlook hidden risks to ensure safe workings and avoid distressing consequences.</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Risk Management</h5>
+                        <p class="text-muted small mt-2">We outlook the hidden or possible risks to ensure safe workings. While we are working for your MSP, we take strict actions to ensure that you don't face any distressing consequences.</p>
+                    </div>
                 </div>
-                <div class="col-md-6 col-lg-4 why-us-item">
-                    <h4><i class="fas fa-check-circle"></i> Staffing Flexibility</h4>
-                    <p class="text-muted ms-4 ps-2">Search, evaluate, and hire the technician you think is the perfect fit.</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Virtual Employees</h5>
+                        <p class="text-muted small mt-2">We have made managing MSPs easy by allowing you to hire dedicated virtual employees. So, no matter where you are managing your MSP work in the world, we will take care of it.</p>
+                    </div>
                 </div>
-                <div class="col-md-6 col-lg-4 why-us-item">
-                    <h4><i class="fas fa-check-circle"></i> Cost Friendly</h4>
-                    <p class="text-muted ms-4 ps-2">Our budget-friendly prices will leave no burden on your pocket.</p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Staffing Flexibility</h5>
+                        <p class="text-muted small mt-2">Search, evaluate, and hire the technician you think is the perfect fit. We allow our clients the flexibility to hire the right fit employees to work for their MSP business.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Costs That Fit Your Pocket</h5>
+                        <p class="text-muted small mt-2">Our budget-friendly prices will leave no burden on your pocket. Our services are curated in a way that you'll love us for adding value to your business. Hire us and see a noticeable cost difference.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> We believe in Happy Customers</h5>
+                        <p class="text-muted small mt-2">Our services are sure to give you a taste of paradise. We take client's requirements as our topmost concern, so all you get is a lot of attention and quality work always.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Empower Overall Business</h5>
+                        <p class="text-muted small mt-2">Better business efficiency powers the overall business growth. We love to flaunt that our expert team will not only manage your MSP business but also help in fostering overall business growth.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-us-card">
+                        <h5><i class="fas fa-check-circle"></i> Stay Ahead Of Your Competitors</h5>
+                        <p class="text-muted small mt-2">Our high-tech solutions are sure to give you an edge over the competitors. We are power-packed with the right skillset, talent, and solutions for MSPs that are needed to stand you ahead of your competition.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="cta-section py-5">
-        <div class="container py-5">
+    <section id="team" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-red text-uppercase">Meet the Team</h6>
+                <h2 class="mb-3">Exclusive Advisor</h2>
+                <p class="text-muted">We are a talent house of expert MSP technicians! Backed with years of experience and skill set, meet the team that has made a difference in the world of MSP business.</p>
+            </div>
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-md-3 col-sm-6">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h5 class="mb-1">Karan Singh</h5>
+                        <p class="text-red small fw-bold">Founder And Managing</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h5 class="mb-1">User Name</h5>
+                        <p class="text-red small fw-bold">Lead Generation Specialist</p>
+                    </div>
+                </div>
+                 <div class="col-md-3 col-sm-6">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h5 class="mb-1">User Name</h5>
+                        <p class="text-red small fw-bold">Head Of Security</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h5 class="mb-1">User Name</h5>
+                        <p class="text-red small fw-bold">Sr. System Administrator</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h5 class="mb-1">User Name</h5>
+                        <p class="text-red small fw-bold">Service Delivery Head</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="bg-white p-4 shadow-sm">
+                        <h5 class="mb-1">User Name</h5>
+                        <p class="text-red small fw-bold">Infrastructure & DevOPS Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section section-padding">
+        <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-5 mb-lg-0">
-                    <h2 class="display-4 fw-bold mb-3">Partner With Us and Simplify Your MSP Business</h2>
-                    <p class="lead mb-4">Ready to get started? Get a free consultation on your project!</p>
-                    <ul class="list-unstyled">
-                        <li class="mb-3"><i class="fas fa-check me-2"></i> Dedicated Support Team</li>
-                        <li class="mb-3"><i class="fas fa-check me-2"></i> 24 Hour Response Time</li>
-                        <li class="mb-3"><i class="fas fa-check me-2"></i> Free Project Evaluation</li>
-                    </ul>
+                    <h2 class="display-5 mb-4">Partner With Us and Simplify Your MSP Business</h2>
+                    <h4 class="mb-4">Ready to get started?</h4>
+                    <p class="lead">Get a free consultation on your project!</p>
+                    <p>Fill in the space with your details and our team will get back to you within 24 hours.</p>
                 </div>
                 <div class="col-lg-5 offset-lg-1">
-                    <div class="cta-form shadow-lg">
-                        <h3 class="mb-4 text-dark">Schedule A Call</h3>
+                    <div class="form-box">
+                        <h3 class="mb-4 text-center">Schedule A Call</h3>
                         <form>
-                            <div class="mb-3">
-                                <input type="text" class="form-control" placeholder="Your Name">
-                            </div>
-                            <div class="mb-3">
-                                <input type="email" class="form-control" placeholder="Email Address">
-                            </div>
-                            <div class="mb-3">
-                                <select class="form-select">
-                                    <option selected>Select Service</option>
-                                    <option value="1">Dedicated System Admin</option>
-                                    <option value="2">Appointment Setter</option>
-                                    <option value="3">List Cleaning</option>
-                                    <option value="4">Others</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <textarea class="form-control" rows="3" placeholder="Message"></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-dark w-100 py-2 fw-bold">Submit Message</button>
+                            <input type="text" class="form-control" placeholder="Name">
+                            <input type="email" class="form-control" placeholder="Email">
+                            <input type="tel" class="form-control" placeholder="Phone Number">
+                            <select class="form-select">
+                                <option>Select Subject</option>
+                                <option>Dedicated System Admin</option>
+                                <option>Appointment Setter</option>
+                                <option>List Cleaning</option>
+                                <option>Others</option>
+                            </select>
+                            <textarea class="form-control" rows="4" placeholder="Message"></textarea>
+                            <button class="btn btn-black w-100 bg-black text-white py-3 fw-bold mt-2">Submit Message</button>
                         </form>
                     </div>
                 </div>
@@ -473,55 +538,61 @@
     <footer>
         <div class="container">
             <div class="row g-5">
-                <div class="col-lg-4">
-                    <h3 class="text-white mb-4"><span class="text-red">MSP</span> SUPPORTS</h3>
-                    <p>Hire Dedicated MSP Staff Virtually And Save Overhead Expenses! Empower your MSP business with our certified experts.</p>
-                    <div class="mt-4">
-                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="text-white mb-3">Msp support</h3>
+                    <p class="mb-4">Hire MSP Dedicated Engineers and empower your MSP business.</p>
+                    <h5 class="text-white mb-3">Newsletters</h5>
+                    <p class="small">Subscribe our newslettrs to get more update & more</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Enter Email">
+                        <button class="btn btn-red" type="button">Subscribe</button>
                     </div>
                 </div>
+
                 <div class="col-lg-2 col-md-6">
-                    <h5>Quick Links</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#careers">Careers</a></li>
-                        <li><a href="#policy">Privacy Policy</a></li>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Why Choose Us?</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Supports</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Policy</a></li>
                     </ul>
                 </div>
+
                 <div class="col-lg-3 col-md-6">
-                    <h5>Our Services</h5>
+                    <h4>Contact Us</h4>
                     <ul class="list-unstyled">
-                        <li><a href="#">HR Consulting</a></li>
-                        <li><a href="#">IT System Administrator</a></li>
-                        <li><a href="#">Appointment Setter</a></li>
-                        <li><a href="#">List Cleaning Services</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-3">
-                    <h5>Contact Us</h5>
-                    <ul class="list-unstyled">
-                        <li class="d-flex mb-3">
-                            <i class="fas fa-map-marker-alt text-red mt-1 me-3"></i>
-                            <span>Office #13 Next57 Co-working, Plot # C,130 Sector-82 JLPL, Mohali, Punjab, India</span>
-                        </li>
-                        <li class="d-flex mb-3">
-                            <i class="fas fa-phone text-red mt-1 me-3"></i>
-                            <span>(202)-471-1999</span>
-                        </li>
                         <li class="d-flex mb-3">
                             <i class="fas fa-envelope text-red mt-1 me-3"></i>
-                            <span>info@mspsupports.com</span>
+                            info@mspsupports.com
+                        </li>
+                        <li class="d-flex mb-3">
+                            <i class="fas fa-map-marker-alt text-red mt-1 me-3"></i>
+                            Office #13 Next57 Co-working Plot # C,130 Sector-82 JLPL, Mohali, Punjab, India, 140308
+                        </li>
+                        <li class="d-flex mb-3">
+                            <i class="fas fa-phone-alt text-red mt-1 me-3"></i>
+                            (202)-471-1999 <br> (202)-602-1983
                         </li>
                     </ul>
                 </div>
+
+                 <div class="col-lg-3 col-md-6">
+                    <h4>Follow Us</h4>
+                    <div class="d-flex gap-3">
+                         <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="fab fa-facebook-f"></i></a>
+                         <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="fab fa-twitter"></i></a>
+                         <a href="#" class="btn btn-outline-secondary rounded-circle"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
             </div>
-            <hr class="my-5 border-secondary">
-            <div class="text-center">
-                <p class="mb-0">© 2026 MSP Supports. All Rights Reserved.</p>
+
+            <div class="footer-bottom text-center">
+                <p class="mb-0">All Rights Reserved. © 2022 MSP Design By : MSP</p>
             </div>
         </div>
     </footer>
